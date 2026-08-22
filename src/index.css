@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* تفعيل dark: كمتغيّر يدوي (عبر إضافة/إزالة كلاس .dark على <html>) بدل الاعتماد
+   فقط على تفضيل النظام - هذا مطلوب في Tailwind v4 لتفعيل زر تبديل المظهر يدوياً */
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+}
+
+html, body {
+  direction: rtl;
+}
+
+/* خلفية بعمق بصري أكبر بدل الأبيض الكامل */
+body {
+  background: linear-gradient(180deg, #faf9f7 0%, #f3f1ec 100%);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ============ نظام الوضع الداكن ============
+   بدل إضافة dark: لكل كلاس في كل ملف، نُعرّف متغيرات لونية ونُعيد توجيه أكثر
+   كلاسات Tailwind استعمالاً في المشروع (bg-white, text-gray-*, border-gray-*...)
+   نحو هذه المتغيرات عند وجود .dark على <html>. تغطية شاملة بأقل عدد ملفات. */
+:root {
+  --surface: #ffffff;
+}
+.dark {
+  --surface: #1a1d23;
+  color-scheme: dark;
+}
+.dark body {
+  background: linear-gradient(180deg, #0f1115 0%, #14161b 100%);
+}
+.dark .bg-white { background-color: var(--surface) !important; }
+.dark .bg-\[\#faf9f7\] { background-color: #0f1115 !important; }
+.dark .bg-gray-50 { background-color: #20232b !important; }
+.dark .bg-gray-100 { background-color: #262a33 !important; }
+.dark .bg-gray-200 { background-color: #2f333d !important; }
+.dark .text-gray-800 { color: #f3f4f6 !important; }
+.dark .text-gray-700 { color: #e5e7eb !important; }
+.dark .text-gray-600 { color: #d1d5db !important; }
+.dark .text-gray-500 { color: #9ca3af !important; }
+.dark .text-gray-400 { color: #71767f !important; }
+.dark .border-gray-100 { border-color: #262a33 !important; }
+.dark .border-gray-200 { border-color: #2f333d !important; }
+.dark .border-white\/80,
+.dark .bg-white\/80 { background-color: rgba(26,29,35,0.85) !important; }
+.dark .bg-orange-50 { background-color: rgba(249,115,22,0.14) !important; }
+.dark .bg-emerald-50 { background-color: rgba(16,185,129,0.14) !important; }
+.dark .bg-red-50 { background-color: rgba(239,68,68,0.14) !important; }
+.dark .bg-blue-50 { background-color: rgba(59,130,246,0.14) !important; }
+.dark .bg-amber-50 { background-color: rgba(245,158,11,0.14) !important; }
+.dark input, .dark textarea { background-color: #20232b; color: #f3f4f6; }
+.dark ::placeholder { color: #6b7280 !important; }
+.dark .shadow-sm, .dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl, .dark .shadow-2xl {
+  box-shadow: 0 4px 18px rgba(0,0,0,0.35) !important;
+}
+
+/* Tailwind v4 يضبط cursor: default على الأزرار افتراضياً؛ نعيد المؤشر التفاعلي المعتاد
+   لكل عنصر قابل للضغط (أزرار، روابط، عناصر بها onClick) لإحساس أكثر احترافية */
+button:not(:disabled),
+[role='button'],
+a,
+.clickable {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ============ Micro-interactions موحدة ============
+   انتقال ناعم + تكبير خفيف عند hover وتصغير خفيف عند الضغط، لكل عنصر تفاعلي رئيسي */
+button:not(:disabled),
+.interactive-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+button:not(:disabled):hover {
+  filter: brightness(1.04);
+}
+button:not(:disabled):active {
+  transform: scale(0.96);
+}
+.interactive-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.interactive-card:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+.interactive-card:active {
+  transform: scale(0.99);
+}
+
+/* دخول نافذة الإضافة بشكل ثلاثي الأبعاد */
+@keyframes pop-in-3d {
+  0% { opacity: 0; transform: perspective(800px) rotateX(12deg) scale(0.9); }
+  100% { opacity: 1; transform: perspective(800px) rotateX(0) scale(1); }
+}
+.animate-pop-in-3d {
+  animation: pop-in-3d 0.25s ease-out;
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-pop-in {
+  animation: pop-in 0.2s ease-out;
+}
+
+/* دخول الإشعارات من الأسفل */
+@keyframes toast-in {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+
+/* حركة دناميكية خفيفة لاسم التطبيق */
+@keyframes spark-name {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.25); }
+}
+.animate-spark-name {
+  animation: spark-name 2.4s ease-in-out infinite;
+}
+
+/* سقوط قصاصات الكونفيتي */
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+.animate-confetti-fall {
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+/* تساقط الأوراق الملونة (احتفال إنهاء مهمة واحدة) */
+@keyframes leaf-fall {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(50vh) translateX(15px) rotate(180deg); opacity: 1; }
+  100% { transform: translateY(105vh) translateX(-10px) rotate(360deg); opacity: 0; }
+}
+.animate-leaf-fall {
+  animation-name: leaf-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+/* دخول شاشة احتفال إنجاز اليوم */
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* تمايل خفيف لأيقونة الحالات الفارغة (Empty States) */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float-soft {
+  animation: float-soft 3.2s ease-in-out infinite;
+}
+
+/* انزلاق شاشات onboarding */
+@keyframes slide-in-right {
+  0% { opacity: 0; transform: translateX(24px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out;
+}
