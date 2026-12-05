@@ -33,7 +33,7 @@ export const TasksDB = {
   getAll() {
     return read(KEYS.TASKS, []);
   },
-  // المهام الظاهرة في الشاشة الرئيسية فقط (غير محذوفة منطقيا)
+  // المهام الظاهرة في الشاشة الرئيسية فقط (غير محذوفة منطقياً)
   getActive() {
     return this.getAll().filter((t) => !t.isDeleted);
   },

@@ -10,9 +10,10 @@ export const TASK_ICONS = [
   { id: 'walk', label: 'نزهة', emoji: '🚶' },
   { id: 'repair', label: 'أعمال إصلاح', emoji: '🔧' },
   { id: 'housework', label: 'أعمال منزلية', emoji: '🧹' },
+  // إضافات مقترحة تغطي مجالات إنتاجية شائعة أخرى
   { id: 'writing', label: 'كتابة', emoji: '✍️' },
   { id: 'coding', label: 'برمجة', emoji: '💻' },
-  { id: 'meditation', label: 'نوم او قيلولة', emoji: '🛌' },
+  { id: 'meditation', label: 'تأمل واسترخاء', emoji: '🧘' },
   { id: 'music', label: 'موسيقى', emoji: '🎵' },
   { id: 'cooking', label: 'طبخ', emoji: '🍳' },
   { id: 'planning', label: 'تخطيط وتنظيم', emoji: '🗓️' },
@@ -53,7 +54,7 @@ export const LIMITS = {
 export const getProgressMessage = (percent) => {
   if (percent <= 0) return 'هيا نبدأ';
   if (percent < 50) return 'بداية موفقة!';
-  if (percent < 75) return 'لقد أنهيت النصف استمر';
+  if (percent < 75) return 'لقد أنهيت النصف، استمر';
   if (percent < 100) return 'أوشكت على الانتهاء!';
   return 'أحسنت! أنجزت كل شيء اليوم 🎉';
 };
@@ -62,8 +63,8 @@ export const getProgressMessage = (percent) => {
 export const getMorningMessage = (yesterdayPercent) => {
   if (yesterdayPercent === null) return 'صباح الخير! جاهز ليوم منتج؟ ✨';
   if (yesterdayPercent >= 100) return 'إنجاز رائع أمس! واصل هذا الزخم اليوم 🔥';
-  if (yesterdayPercent >= 40) return 'أداء جيد أمس اليوم فرصة لتقديم المزيد 💪';
-  return 'كل يوم بداية جديدة لا بأس بالأمس هيا نحقق شيئا جميلا اليوم 🌱';
+  if (yesterdayPercent >= 40) return 'أداء جيد أمس، اليوم فرصة لتقديم المزيد 💪';
+  return 'كل يوم بداية جديدة، لا بأس بالأمس، هيا نحقق شيئاً جميلاً اليوم 🌱';
 };
 
 // عتبات الأوسمة

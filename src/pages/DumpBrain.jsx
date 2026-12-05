@@ -24,7 +24,7 @@ export default function DumpBrain() {
       <h1 className="text-xl font-extrabold bg-gradient-to-l from-orange-600 to-amber-500 bg-clip-text text-transparent">
         صندوق التفريغ الذهني
       </h1>
-      <p className="text-sm text-gray-400 mb-5">دون أفكارك بسرعة دون أن تشتت تركيزك ثم يمكنك بسهولة تحويلها إلى مهمة لاحقا.</p>
+      <p className="text-sm text-gray-400 mb-5">دوّن أفكارك بسرعة دون أن تشتت تركيزك، ثم حوّلها إلى مهمة لاحقاً.</p>
 
       <div className="flex gap-2 mb-6">
         <input
@@ -42,7 +42,7 @@ export default function DumpBrain() {
           <EmptyState
             icon={Lightbulb}
             title="لا توجد أفكار مسجلة بعد"
-            description="دون أي فكرة تخطر ببالك هنا بسرعة و حولها لاحقا إلى مهمة حقيقية"
+            description="دوّن أي فكرة تخطر ببالك هنا بسرعة، وحوّلها لاحقاً إلى مهمة حقيقية"
           />
         )}
         {dumpNotes.map((note) => (

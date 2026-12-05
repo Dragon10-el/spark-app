@@ -116,7 +116,7 @@ export default function ReviewSession({ task, elapsedSeconds, breaksTaken, onSav
 
           {wantsMoreTime && (
             <div className="mt-4">
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">حدد مدة إضافية ومدة الاستراحة سيضهر المؤقت مباشرة بعد الحفظ لمتابعة العمل</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">حدد مدة إضافية ومدة الاستراحة، وسيُفتح المؤقت مباشرة بعد الحفظ لمتابعة العمل</p>
               <div className="flex gap-3 mb-3">
                 <div className="flex-1">
                   <NumberField min={0} max={8} value={extraHours} onChange={setExtraHours} className="w-full border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5" />
@@ -152,7 +152,7 @@ export default function ReviewSession({ task, elapsedSeconds, breaksTaken, onSav
           onChange={(e) => setSummary(e.target.value.slice(0, LIMITS.NOTES_MAX_LEN))}
           rows={3}
           className="w-full border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 resize-none focus:outline-none focus:ring-2 focus:ring-emerald-300"
-          placeholder="ما هي الملاحظات التي لديك حول ما انجزته في هاته الجلسة؟"
+          placeholder="ماذا أنجزت خلال هذه الجلسة؟"
         />
         <div className="flex justify-end mt-1">
           <span className="text-xs text-gray-400">{summary.length}/{LIMITS.NOTES_MAX_LEN}</span>
@@ -167,16 +167,16 @@ export default function ReviewSession({ task, elapsedSeconds, breaksTaken, onSav
           onChange={(e) => setDifficultNotes(e.target.value.slice(0, LIMITS.NOTES_MAX_LEN))}
           rows={3}
           className="w-full border-2 border-red-200 dark:border-red-500/30 rounded-xl px-4 py-2.5 resize-none focus:outline-none focus:ring-2 focus:ring-red-300"
-          placeholder="ما هي الصعوبات التي واجهتها و لم تفهمها أو تحتاج إعادة مراجعتها؟"
+          placeholder="ما الذي لم تفهمه أو تحتاج إعادة مراجعته؟"
         />
         <div className="flex justify-end mt-1">
           <span className="text-xs text-gray-400">{difficultNotes.length}/{LIMITS.NOTES_MAX_LEN}</span>
         </div>
       </div>
 
-      {/* تقييم الجلسة */}
+      {/* تقييم التركيز */}
       <div className="mb-8 text-center">
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">قيم جودة الجلسة</label>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">قيّم جودة تركيزك</label>
         <div className="flex justify-center">
           <StarRating value={stars} onChange={setStars} />
         </div>
@@ -193,4 +193,3 @@ export default function ReviewSession({ task, elapsedSeconds, breaksTaken, onSav
     </div>
   );
 }
- 

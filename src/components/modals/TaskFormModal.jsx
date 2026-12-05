@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Clock } from 'lucide-react';
 import { TASK_ICONS, TASK_REPEAT, LIMITS } from '../../data/constants.js';
 import { useApp } from '../../context/AppContext.jsx';
 import NumberField from '../common/NumberField.jsx';
@@ -11,6 +12,7 @@ const emptyForm = {
   breakMinutes: 5,
   repeatType: TASK_REPEAT.SINGLE,
   daysCount: 1,
+  scheduledTime: '',
 };
 
 // editingTask: مهمة حقيقية (تملك id) لتعديلها.
@@ -35,6 +37,7 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
           breakMinutes: editingTask.breakMinutes || 5,
           repeatType: editingTask.repeatType || TASK_REPEAT.SINGLE,
           daysCount: editingTask.daysCount || 1,
+          scheduledTime: editingTask.scheduledTime || '',
         });
       } else {
         setForm({ ...emptyForm, name: prefillName || '' });
@@ -48,8 +51,8 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
   const validate = () => {
     const e = {};
     const trimmed = form.name.trim();
-    if (!trimmed) e.name = 'الرجاء إدخال اسم المهمة لا يمكن ترك الحقل فارغا';
-    else if (trimmed.length > LIMITS.NAME_MAX_LEN) e.name = `الاسم يجب ألا يتجاوز ${LIMITS.NAME_MAX_LEN} حرفا`;
+    if (!trimmed) e.name = 'الرجاء إدخال اسم المهمة، لا يمكن ترك الحقل فارغاً';
+    else if (trimmed.length > LIMITS.NAME_MAX_LEN) e.name = `الاسم يجب ألا يتجاوز ${LIMITS.NAME_MAX_LEN} حرفاً`;
 
     if (form.durationHours > LIMITS.MAX_TASK_HOURS || (form.durationHours === LIMITS.MAX_TASK_HOURS && form.durationMinutes > 0)) {
       e.duration = `أقصى مدة مسموحة للمهمة هي ${LIMITS.MAX_TASK_HOURS} ساعات`;
@@ -59,13 +62,13 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
     }
 
     if (form.breakMinutes > LIMITS.MAX_BREAK_MINUTES) {
-      e.breakMinutes = `أقصى مدة للاستراحة ${LIMITS.MAX_BREAK_MINUTES} دقيقة استعمل زر الإيقاف المؤقت إن احتجت وقتا أكثر`;
+      e.breakMinutes = `أقصى مدة للاستراحة ${LIMITS.MAX_BREAK_MINUTES} دقيقة، استعمل زر الإيقاف المؤقت إن احتجت وقتاً أكثر`;
     }
 
     if (form.repeatType === TASK_REPEAT.PERIOD) {
       const days = Number(form.daysCount);
-      if (!Number.isInteger(days) || days <= 0) e.daysCount = 'الرجاء إدخال عدد أيام صحيح و موجب';
-      else if (days > LIMITS.MAX_PERIOD_DAYS) e.daysCount = `أقصى عدد أيام مسموح هو ${LIMITS.MAX_PERIOD_DAYS} يوما`;
+      if (!Number.isInteger(days) || days <= 0) e.daysCount = 'الرجاء إدخال عدد أيام صحيح وموجب';
+      else if (days > LIMITS.MAX_PERIOD_DAYS) e.daysCount = `أقصى عدد أيام مسموح هو ${LIMITS.MAX_PERIOD_DAYS} يوماً`;
     }
 
     setErrors(e);
@@ -76,7 +79,7 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
     if (!validate()) return;
     setSaving(true);
     await new Promise((r) => setTimeout(r, 350)); // منع الضغط المتكرر + إحساس بالحفظ
-    const payload = { ...form, name: form.name.trim() };
+    const payload = { ...form, name: form.name.trim(), scheduledTime: form.scheduledTime || null };
     let result = null;
     if (isEditing) {
       editTask(editingTask.id, payload);
@@ -106,7 +109,7 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
             value={form.name}
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value.slice(0, LIMITS.NAME_MAX_LEN) }))}
             className="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-orange-300"
-            placeholder="مثال: تعلم مهارة جديدة او دراسة"
+            placeholder="مثال: مراجعة درس الرياضيات"
           />
           <div className="flex justify-between mt-1">
             {errors.name ? <span className="text-xs text-red-500">{errors.name}</span> : <span />}
@@ -116,7 +119,7 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
 
         {/* اختيار الرمز التعبيري */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-1.5"> نوع المهمة (اختر احد الرمز التي تعبر عن نوع مهمتك)</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">نوع المهمة</label>
           <div className="grid grid-cols-6 gap-2">
             {TASK_ICONS.map((ic) => (
               <button
@@ -135,7 +138,7 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
 
         {/* المدة */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">مدة حالة التركيز</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">مدة المهمة</label>
           <div className="flex gap-3">
             <div className="flex-1">
               <NumberField
@@ -176,7 +179,7 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
           <label className="block text-sm font-medium text-gray-700 mb-1.5">نوع التكرار</label>
           <div className="grid grid-cols-3 gap-2">
             {[
-              { id: TASK_REPEAT.DAILY, label: 'يوميا' },
+              { id: TASK_REPEAT.DAILY, label: 'يومياً' },
               { id: TASK_REPEAT.SINGLE, label: 'يوم واحد' },
               { id: TASK_REPEAT.PERIOD, label: 'مدة معينة' },
             ].map((r) => (
@@ -204,6 +207,33 @@ export default function TaskFormModal({ open, onClose, editingTask, prefillName,
               {errors.daysCount && <span className="text-xs text-red-500">{errors.daysCount}</span>}
             </div>
           )}
+        </div>
+
+        {/* جدولة الوقت (اختياري) - لربط المهمة بالجدول اليومي */}
+        <div className="mb-5">
+          <label className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
+            <Clock size={15} className="text-orange-500" /> وقت محدد لهذه المهمة (اختياري)
+          </label>
+          <div className="flex items-center gap-2">
+            <input
+              type="time"
+              value={form.scheduledTime}
+              onChange={(e) => setForm((f) => ({ ...f, scheduledTime: e.target.value }))}
+              className="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-orange-300"
+            />
+            {form.scheduledTime && (
+              <button
+                type="button"
+                onClick={() => setForm((f) => ({ ...f, scheduledTime: '' }))}
+                className="text-xs text-gray-400 hover:text-red-500 px-2"
+              >
+                إلغاء
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-gray-400 mt-1">
+            حدّد وقتاً لتظهر المهمة أيضاً في "الجدول اليومي" مرتبة زمنياً — اتركه فارغاً لتبقى مهمة عادية بدون توقيت
+          </p>
         </div>
 
         {/* أزرار التحكم */}

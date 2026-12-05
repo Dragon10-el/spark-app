@@ -54,7 +54,7 @@ export default function ActiveTimer({ task, remainingSeconds, totalSeconds, isPa
         </div>
       </div>
 
-      <p className="text-sm text-gray-400 mb-10">{isPaused ? 'متوقف مؤقتا' : 'استمر أنت تحرز تقدما'}</p>
+      <p className="text-sm text-gray-400 mb-10">{isPaused ? 'متوقف مؤقتاً' : 'استمر، أنت تحرز تقدماً'}</p>
 
       <div className="flex flex-wrap justify-center gap-3">
         {isPaused ? (

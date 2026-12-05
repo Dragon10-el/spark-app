@@ -45,7 +45,7 @@ export default function TaskCard({ task, onEdit, onDelete }) {
         <span className="text-4xl">{icon.emoji}</span>
         <h3 className="font-bold text-gray-800 dark:text-gray-100">{task.name}</h3>
         <span className="text-xs text-gray-500 dark:text-gray-400">
-          {task.durationHours || 0} ساعات {task.durationMinutes || 0} دقائق
+          {task.durationHours || 0} س {task.durationMinutes || 0} د
         </span>
         <span className={`text-xs font-semibold ${meta.text}`}>{meta.label}</span>
       </div>

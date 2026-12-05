@@ -15,6 +15,7 @@ import DumpBrain from './pages/DumpBrain.jsx';
 import SparkBadges from './pages/SparkBadges.jsx';
 import FocusRating from './pages/FocusRating.jsx';
 import SparksArchive from './pages/SparksArchive.jsx';
+import DailySchedule from './pages/DailySchedule.jsx';
 
 const THEME_KEY = 'spark_theme';
 const ONBOARDING_KEY = 'spark_onboarding_seen';
@@ -58,6 +59,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/task/:id" element={<TaskTimerPage />} />
+              <Route path="/schedule" element={<DailySchedule />} />
               <Route path="/log" element={<LogSpark />} />
               <Route path="/dump" element={<DumpBrain />} />
               <Route path="/badges" element={<SparkBadges />} />

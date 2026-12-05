@@ -7,13 +7,14 @@ import BreakMode from '../components/timer/BreakMode.jsx';
 import ReviewSession from '../components/timer/ReviewSession.jsx';
 import { playGentleChime } from '../utils/sound.js';
 import { requestNotificationPermission, notifyIfHidden } from '../utils/notifications.js';
+import { pickSmartMessage, computeImprovedFromYesterday } from '../utils/smartMessage.js';
 
 const PHASE = { PRE: 'pre', ACTIVE: 'active', BREAK: 'break', REVIEW: 'review' };
 
 export default function TaskTimerPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { tasks, editTask, finishSession, pushToast } = useApp();
+  const { tasks, editTask, finishSession, pushToast, historyLogs } = useApp();
   const task = tasks.find((t) => t.id === id);
 
   const totalSeconds = task ? (task.durationHours || 0) * 3600 + (task.durationMinutes || 0) * 60 : 0;
@@ -55,7 +56,7 @@ export default function TaskTimerPage() {
         if (r <= 1) {
           clearInterval(t);
           playGentleChime(); // جرس خفيف عند انتهاء وقت الاستراحة
-          notifyIfHidden('انتهت الاستراحة 🌿', 'حان وقت العودة إلى العمل بالتوفيق!');
+          notifyIfHidden('انتهت الاستراحة 🌿', 'حان وقت العودة إلى العمل، بالتوفيق!');
           setPhase(PHASE.ACTIVE);
           return breakSeconds;
         }
@@ -103,13 +104,23 @@ export default function TaskTimerPage() {
       setBreakRemaining(extendWith.breakMinutes * 60);
       setIsPaused(false);
       setPhase(PHASE.ACTIVE);
-      pushToast('تم تخصيص وقت إضافي بالتوفيق! ⏱️', 'success');
+      pushToast('تم تخصيص وقت إضافي، بالتوفيق! ⏱️', 'success');
       return;
     }
 
-    pushToast(sessionData.completed ? 'أحسنت! تم حفظ الجلسة 🎉' : 'تم حفظ الجلسة', 'success');
+    pushToast(
+      pickSmartMessage({
+        completed: sessionData.completed,
+        minutes: sessionData.minutes,
+        plannedMinutes: Math.round(totalSeconds / 60),
+        breaksTaken: sessionData.breaksTaken,
+        stars: sessionData.stars,
+        improvedFromYesterday: computeImprovedFromYesterday(historyLogs),
+      }) || (sessionData.completed ? 'أحسنت! تم حفظ الجلسة 🎉' : 'تم حفظ الجلسة'),
+      'success'
+    );
     navigate('/');
-  }, [finishSession, editTask, task, pushToast, navigate]);
+  }, [finishSession, editTask, task, pushToast, navigate, historyLogs, totalSeconds]);
 
   if (!task) {
     return (

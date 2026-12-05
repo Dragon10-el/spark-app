@@ -5,19 +5,19 @@ const SLIDES = [
   {
     Icon: Flame,
     title: 'شرارتك اليومية',
-    text: 'كل مهمة تنجزها تغذي شعلتك. أنجز كل مهام يومك لتمتلئ الشعلة بالكامل هيا حافض على الاستمرارية يوميا بعد يوم.',
+    text: 'كل مهمة تُنجزها تُغذّي شعلتك. أنجز كل مهام يومك لتمتلئ الشعلة بالكامل، وحافظ على الاستمرارية (Streak) يوماً بعد يوم.',
     color: 'from-orange-500 to-amber-400',
   },
   {
     Icon: TimerReset,
     title: 'مؤقت التركيز',
-    text: 'ابدأ أي مهمة بمؤقت مخصص خذ استراحات عند الحاجة وفي النهاية راجع جلستك و قيم تركيزك بالنجوم.',
+    text: 'ابدأ أي مهمة بمؤقت مخصص، خذ استراحات عند الحاجة، وفي النهاية راجع جلستك وقيّم تركيزك بنجوم.',
     color: 'from-sky-500 to-cyan-400',
   },
   {
     Icon: Archive,
     title: 'مستودع الشرارات',
-    text: 'حذف مهمة لا يعني فقدانها تنقل إلى المستودع ويمكنك استرجاعها فورا أو تجديد تاريخها في أي وقت.',
+    text: 'حذف مهمة لا يعني فقدانها؛ تُنقل إلى المستودع ويمكنك استرجاعها فوراً أو تجديد تاريخها في أي وقت.',
     color: 'from-emerald-500 to-teal-400',
   },
 ];
@@ -33,7 +33,7 @@ export default function OnboardingFlow({ onFinish }) {
         onClick={onFinish}
         className="self-start text-sm text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
       >
-        تخطي
+        تخطّي
       </button>
 
       <div key={step} className="flex-1 flex flex-col items-center justify-center text-center max-w-sm animate-slide-in">

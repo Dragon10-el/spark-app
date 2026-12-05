@@ -15,12 +15,12 @@ export default function BreakMode({ remainingSeconds, breakNumber, onReturn }) {
       <div className="text-5xl font-mono font-extrabold text-sky-700 dark:text-sky-400 mb-3" dir="ltr">
         {formatTime(remainingSeconds)}
       </div>
-      <span className="text-sm text-sky-600 dark:text-sky-400 mb-10"> استرحت حتى الان {breakNumber} مرات</span>
+      <span className="text-sm text-sky-600 dark:text-sky-400 mb-10">الاستراحة رقم {breakNumber}</span>
       <button
         onClick={onReturn}
         className="px-8 py-3 rounded-xl bg-white dark:bg-[#1a1d23] shadow-md font-medium text-gray-700 dark:text-gray-200 hover:shadow-lg flex items-center gap-2"
       >
-        العودة إلى جلسة التركيز <ArrowRight size={17} />
+        العودة إلى العمل <ArrowRight size={17} />
       </button>
     </div>
   );

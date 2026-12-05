@@ -1,9 +1,10 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Home, CalendarDays, Brain, Award, Target, Archive, X } from 'lucide-react';
+import { Home, CalendarClock, CalendarDays, Brain, Award, Target, Archive, X } from 'lucide-react';
 
 const LINKS = [
   { to: '/', label: 'الشاشة الرئيسية', Icon: Home },
+  { to: '/schedule', label: 'الجدول اليومي', Icon: CalendarClock },
   { to: '/log', label: 'سجل وتقويم الإنجاز', Icon: CalendarDays },
   { to: '/dump', label: 'صندوق التفريغ الذهني', Icon: Brain },
   { to: '/badges', label: 'لوحة الأوسمة والإنجازات', Icon: Award },

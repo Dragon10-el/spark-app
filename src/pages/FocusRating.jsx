@@ -39,7 +39,7 @@ export default function FocusRating() {
           <EmptyState
             icon={Gauge}
             title="لا توجد تقييمات كافية بعد"
-            description="أنهِ بضع جلسات تركيز وقيمها على شكل نجوم لترى متوسطك الأسبوعي هنا"
+            description="أنهِ بضع جلسات تركيز وقيّمها بالنجوم لترى متوسطك الأسبوعي هنا"
           />
         ) : (
           <>
@@ -55,8 +55,8 @@ export default function FocusRating() {
         {weekLogs.length === 0 && (
           <EmptyState
             icon={Gauge}
-            title="لا توجد جلسات مقيمة بعد"
-            description="بعد إنهاء أي جلسة ستظهر تقييماتك هنا"
+            title="لا توجد جلسات مقيّمة بعد"
+            description="بعد إنهاء أي جلسة، ستظهر تقييماتك هنا"
           />
         )}
         {weekLogs.slice().reverse().map((l) => {

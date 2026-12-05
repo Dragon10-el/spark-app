@@ -17,13 +17,13 @@ export default function SparksArchive() {
       <h1 className="text-xl font-extrabold bg-gradient-to-l from-orange-600 to-amber-500 bg-clip-text text-transparent">
         مستودع الشرارات
       </h1>
-      <p className="text-sm text-gray-400 mb-6">المهام المؤرشفة أو المنتهية يمكنك استرجاعها أو حذفها نهائيا</p>
+      <p className="text-sm text-gray-400 mb-6">المهام المؤرشفة أو المنتهية، يمكنك استرجاعها أو حذفها نهائياً</p>
 
       {archivedTasks.length === 0 && (
         <EmptyState
           icon={PackageOpen}
-          title="المستودع فارغ حاليا"
-          description="أي مهمة تحذفها ستظهر هنا ويمكنك استرجاعها في أي وقت"
+          title="المستودع فارغ حالياً"
+          description="أي مهمة تحذفها ستظهر هنا، ويمكنك استرجاعها في أي وقت"
         />
       )}
 
@@ -85,7 +85,7 @@ export default function SparksArchive() {
               onClick={() => { setConfirmPermanentDelete(activeTask); setActiveTask(null); }}
               className="w-full py-2.5 rounded-xl bg-red-50 text-red-500 font-medium text-sm flex items-center justify-center gap-2"
             >
-              <Trash2 size={15} /> حذف نهائي من العرض 
+              <Trash2 size={15} /> حذف نهائي من قاعدة البيانات
             </button>
           </div>
         </div>
@@ -94,8 +94,8 @@ export default function SparksArchive() {
       <ConfirmDialog
         open={!!confirmPermanentDelete}
         title="حذف نهائي"
-        message="سيتم حذف هذه المهمة نهائيا ولا يمكن التراجع عن هذا الإجراء."
-        confirmLabel="حذف نهائيا"
+        message="سيتم حذف هذه المهمة نهائياً ولا يمكن التراجع عن هذا الإجراء."
+        confirmLabel="حذف نهائياً"
         danger
         onCancel={() => setConfirmPermanentDelete(null)}
         onConfirm={() => {

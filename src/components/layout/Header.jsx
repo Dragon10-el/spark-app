@@ -37,7 +37,7 @@ export default function Header({ onToggleSidebar, theme, onToggleTheme }) {
         </button>
       </div>
 
-      {}
+      {/* الشعار يظهر في اليسار ولا يُغطى عند فتح الشريط الجانبي */}
       <img src="/spark-flame-logo.png" alt="Spark" className="h-8 w-auto select-none" draggable={false} />
     </header>
   );

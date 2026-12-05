@@ -31,7 +31,7 @@ function flameStyleFor(percent) {
   return { emoji: '🔥', className: 'text-red-400' };
 }
 
-const WEEKDAY_LABELS = ['الاحد', 'الاثنين', 'الثلاثاء', 'الاربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const WEEKDAY_LABELS = ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
 
 export default function LogSpark() {
   const { historyLogs, tasks, archivedTasks } = useApp();
@@ -62,7 +62,7 @@ export default function LogSpark() {
     setViewYear(y);
   };
 
-  // ترجع اسم المهمة دائما + وسم توضيحي حسب حالتها الحالية:
+  // تُرجع اسم المهمة دائماً + وسم توضيحي حسب حالتها الحالية:
   // نشطة (بدون وسم) / مؤرشفة (مؤرشفة) / محذوفة نهائياً (محذوفة)
   const taskInfo = (log) => {
     const active = tasks.find((t) => t.id === log.taskId);
@@ -83,7 +83,7 @@ export default function LogSpark() {
         سجل وتقويم الإنجاز
       </h1>
       <p className="text-sm text-gray-400 mb-6">
-        راجع تفاصيل جلساتك اليومية وتصفح أداء أي يوم سابق عبر التقويم أسفله.
+        راجع تفاصيل جلساتك اليومية، وتصفّح أداء أي يوم سابق عبر التقويم أسفله.
       </p>
 
       {/* تفاصيل اليوم المختار (بالأعلى) */}
@@ -94,7 +94,7 @@ export default function LogSpark() {
           <EmptyState
             icon={CalendarX}
             title="لا توجد جلسات مسجلة في هذا اليوم"
-            description="اختر يوما آخر من التقويم أسفله أو ابدأ مهمة اليوم من الشاشة الرئيسية"
+            description="اختر يوماً آخر من التقويم أسفله، أو ابدأ مهمة اليوم من الشاشة الرئيسية"
           />
         )}
 
@@ -168,6 +168,14 @@ export default function LogSpark() {
               </button>
             );
           })}
+        </div>
+
+        {/* دليل الألوان لمساعدة المستخدم على القراءة السريعة */}
+        <div className="flex items-center justify-center gap-4 mt-4 text-[11px] text-gray-400">
+          <span className="flex items-center gap-1"><span className="text-emerald-500">🔥</span> إنجاز عالٍ</span>
+          <span className="flex items-center gap-1"><span className="text-orange-500">🔥</span> إنجاز متوسط</span>
+          <span className="flex items-center gap-1"><span className="text-red-400">🔥</span> إنجاز ضعيف</span>
+          <span className="flex items-center gap-1"><span className="text-gray-300">⚪</span> لا نشاط</span>
         </div>
       </div>
     </div>

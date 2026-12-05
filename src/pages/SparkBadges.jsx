@@ -44,7 +44,7 @@ export default function SparkBadges() {
               </p>
               {!unlocked && (
                 <p className="text-[11px] text-gray-400 mt-2 flex items-center justify-center gap-1">
-                  <Lock size={11} /> لم يفتح بعد
+                  <Lock size={11} /> لم يُفتح بعد
                 </p>
               )}
             </div>

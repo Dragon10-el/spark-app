@@ -83,7 +83,7 @@ export function AppProvider({ children }) {
   const hardDeleteTask = useCallback((id) => {
     TasksDB.hardDelete(id);
     refreshTasks();
-    pushToast('تم حذف المهمة نهائيا', 'success');
+    pushToast('تم حذف المهمة نهائياً', 'success');
   }, [refreshTasks, pushToast]);
 
   // ------- إنهاء جلسة مؤقت وتسجيلها -------
@@ -144,6 +144,6 @@ export function AppProvider({ children }) {
 
 export function useApp() {
   const ctx = useContext(AppContext);
-  if (!ctx) throw new Error('useApp يجب أن يستعمل داخل AppProvider');
+  if (!ctx) throw new Error('useApp يجب أن يُستعمل داخل AppProvider');
   return ctx;
 }

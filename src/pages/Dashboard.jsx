@@ -77,7 +77,7 @@ export default function Dashboard() {
       <ConfirmDialog
         open={!!confirmDeleteTask}
         title="حذف المهمة"
-        message="سيتم نقل هذه المهمة إلى مستودع الشرارات يمكنك استرجاعها لاحقا."
+        message="سيتم نقل هذه المهمة إلى مستودع الشرارات، يمكنك استرجاعها لاحقاً."
         confirmLabel="نقل إلى الأرشيف"
         danger
         onCancel={() => setConfirmDeleteTask(null)}
